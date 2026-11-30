@@ -18,7 +18,7 @@
 
 #set document(title: [A Christmas Carol])
 
-#let base-font-size = 
+#let base-font-size = sys.inputs.at("ebook-base-font-size", default: none)
 
 #let carol-red = rgb("#9b2d2a")          // muted red
 #let serif = ("EB Garamond",)
@@ -79,7 +79,7 @@
 #show heading.where(level: 1): it => {
   if it.numbering == none { return it }
   set align(center)
-  set text(size: eval(base-font-size) * 1.6, weight: "regular")
+  set text(size: eval(base-font-size) * 1.6, weight: "regular", hyphenate: false)
   block(above: 2em, below: 1.2em, upper[
     #counter(heading).display(it.numbering) \
     #text(size: 0.8em, it.body)
@@ -759,6 +759,8 @@ The Spirit dropped beneath it, so that the extinguisher covered its whole form; 
 
 He was conscious of being exhausted, and overcome by an irresistible drowsiness; and, further, of being in his own bedroom. He gave the cap a parting squeeze, in which his hand relaxed; and had barely time to reel to bed, before he sank into a heavy sleep.
 
+#pagebreak()
+#v(2em)
 = The Second of the Three Spirits
 
 #smallcaps[Awaking] in the middle of a prodigiously tough snore, and sitting up in bed to get his thoughts together, Scrooge had no occasion to be told that the bell was again upon the stroke of One. He felt that he was restored to consciousness in the right nick of time, for the especial purpose of holding a conference with the second messenger despatched to him through Jacob Marley's intervention. But finding that he turned uncomfortably cold when he began to wonder which of his curtains this new spectre would draw back, he put them every one aside with his own hands; and lying down again, established a sharp look-out all round the bed. For he wished to challenge the Spirit on the moment of its appearance, and did not wish to be taken by surprise and made nervous.
