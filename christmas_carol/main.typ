@@ -16,6 +16,51 @@
 
 #show: conf
 
+#let adaptive-image(
+  path,
+  pct,
+  caption,
+  threshold: 1.45,
+  gap: 0.75em,
+) = context {
+  // Accept 60% or 60
+  let w = if type(pct) == ratio { pct } else { pct * 1% }
+
+  if page.height / page.width > threshold {
+    // Tall page: float the image to the top, caption not used
+    place(
+      top + center,
+      float: true,
+      clearance: 1em,
+      image(path, width: w),
+    )
+} else {
+    // Full-page float: deferred to the next page if it doesn't fit here,
+    // while the surrounding text keeps flowing normally
+    place(
+      top + center,
+      float: true,
+      clearance: 0pt,
+      block(width: 100%, height: 100%, layout(size => {
+        let cap = align(center, text(size: 1.2em, smallcaps(caption)))
+        let cap-h = measure(cap, width: size.width).height
+        let img-h = size.height - cap-h - gap - 0.5pt
+
+        stack(
+          dir: ttb,
+          spacing: gap,
+          block(
+            width: size.width,
+            height: img-h,
+            image(path, width: 100%, height: 100%, fit: "contain"),
+          ),
+          cap,
+        )
+      })),
+    )
+  }
+}
+
 #set document(title: [A Christmas Carol])
 
 #let base-font-size = sys.inputs.at("ebook-base-font-size", default: none)
@@ -54,7 +99,8 @@
       stroke: (top: 0.05 * b, bottom: 0.05 * b),
       inset: (y: 0.5 * b),
       line(size: 0.7, font: sans)[WITH ILLUSTRATIONS BY JOHN LEECH],
-    )
+    ),
+    v(2 * b)
   )
 }
 
@@ -65,7 +111,9 @@
   title-block(b)
 })
 
+#v(1fr)
 #title-page()
+#v(1fr)
 #if two-page [
   #pagebreak()
   #v(3em)
@@ -294,13 +342,7 @@ The cellar-door flew open with a booming sound, and then he heard the noise much
 
 His colour changed though, when, without a pause, it came on through the heavy door, and passed into the room before his eyes. Upon its coming in, the dying flame leaped up, as though it cried, “I know him; Marley’s Ghost!” and fell again.
 
-#place(
-  top + center,
-  float: true,
-  scope: "parent",
-  clearance: 1em,
-  image("images/marley.jpg", width: 100%),
-)
+#adaptive-image("images/marley.jpg", 100%, "Marley's Ghost.")
 
 The same face: the very same. Marley in his pigtail, usual waistcoat, tights and boots; the tassels on the latter bristling, like his pigtail, and his coat-skirts, and the hair upon his head. The chain he drew was clasped about his middle. It was long, and wound about him like a tail; and it was made (for Scrooge observed it closely) of cash-boxes, keys, padlocks, ledgers, deeds, and heavy purses wrought in steel. His body was transparent; so that Scrooge, observing him, and looking through his waistcoat, could see the two buttons on his coat behind.
 
@@ -648,13 +690,7 @@ There were more dances, and there were forfeits, and more dances, and there was 
 
 But if they had been twice as many: ah, four times: old Fezziwig would have been a match for them, and so would Mrs. Fezziwig. As to her, she was worthy to be his partner in every sense of the term. If that's not high praise, tell me higher, and I'll use it. A positive light appeared to issue from Fezziwig's calves. They shone in every part of the dance like moons. You couldn't have predicted, at any given time, what would become of 'em next. And when old Fezziwig and Mrs. Fezziwig had gone all through the dance; advance and retire, hold hands with your partner; bow and curtsey; corkscrew; thread-the-needle, and back again to your place; Fezziwig "cut"—cut so deftly, that he appeared to wink with his legs, and came upon his feet again without a stagger.
 
-#place(
-  top + center,
-  float: true,
-  scope: "parent",
-  clearance: 1em,
-  image("images/fezzwig.jpg", width: 100%),
-)
+#adaptive-image("images/fezzwig.jpg", 100%, "Mr. Fezzwig's Ball.")
 
 When the clock struck eleven, this domestic ball broke up. Mr. and Mrs. Fezziwig took their stations, one on either side the door, and shaking hands with every person individually as he or she went out, wished him or her a Merry Christmas. When everybody had retired but the two 'prentices, they did the same to them; and thus the cheerful voices died away, and the lads were left to their beds; which were under a counter in the back-shop.
 
@@ -789,6 +825,8 @@ Scrooge entered timidly, and hung his head before this Spirit. He was not the do
 "I am the Ghost of Christmas Present," said the Spirit. "Look upon me!"
 
 Scrooge reverently did so. It was clothed in one simple deep green robe, or mantle, bordered with white fur. This garment hung so loosely on the figure, that its capacious breast was bare, as if disdaining to be warded or concealed by any artifice. Its feet, observable beneath the ample folds of the garment, were also bare; and on its head it wore no other covering than a holly wreath set here and there with shining icicles. Its dark brown curls were long and free: free as its genial face, its sparkling eye, its open hand, its cheery voice, its unconstrained demeanour, and its joyful air. Girded round its middle was an antique scabbard; but no sword was in it, and the ancient sheath was eaten up with rust.
+
+#adaptive-image("images/third_visitor.jpg", 80%, "Scrooge's Third Visitor.")
 
 "You have never seen the like of me before!" exclaimed the Spirit.
 
@@ -1369,6 +1407,8 @@ He joined it once again, and wondering why and whither he had gone, accompanied 
 A churchyard. Here, then, the wretched man whose name he had now to learn, lay underneath the ground. It was a worthy place. Walled in by houses; overrun by grass and weeds, the growth of vegetation's death, not life; choked up with too much burying; fat with repleted appetite. A worthy place!
 
 The Spirit stood among the graves, and pointed down to One. He advanced towards it trembling. The Phantom was exactly as it had been, but he dreaded that he saw new meaning in its solemn shape.
+
+#adaptive-image("images/last.jpg", 85%, "The Last of the Spirits.")
 
 "Before I draw nearer to that stone to which you point," said Scrooge, "answer me one question. Are these the shadows of the things that Will be, or are they shadows of the things that May be, only?"
 
