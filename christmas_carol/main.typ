@@ -1106,6 +1106,8 @@ The bell struck twelve.
 
 Scrooge looked about him for the Ghost, and saw it not. As the last stroke ceased to vibrate, he remembered the prediction of old Jacob Marley, and lifting up his eyes, beheld a solemn Phantom, draped and hooded, coming, like a mist along the ground, towards him.
 
+#pagebreak()
+#v(2em)
 = The Last of the Spirits
 
 #smallcaps[The] Phantom slowly, gravely, silently, approached. When it came near him, Scrooge bent down upon his knee; for in the very air through which this Spirit moved it seemed to scatter gloom and mystery.
@@ -1442,6 +1444,8 @@ In his agony, he caught the spectral hand. It sought to free itself, but he was 
 
 Holding up his hands in one last prayer to have his fate reversed, he saw an alteration in the Phantom's hood and dress. It shrunk, collapsed, and dwindled down into a bedpost.
 
+#pagebreak()
+#v(2em)
 = The End of It
 
 #smallcaps[Yes!] and the bedpost was his own. The bed was his own, the room was his own. Best and happiest of all, the Time before him was his own, to make amends in!
